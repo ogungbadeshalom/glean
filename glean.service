@@ -1,0 +1,20 @@
+[Unit]
+Description=Glean — Rust scraping/extraction API (127.0.0.1:3100)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/glean
+ExecStart=/root/glean/target/release/glean
+Environment=PORT=3100
+Environment=XTRACT_URL=http://127.0.0.1:8765
+Restart=always
+RestartSec=5
+MemoryHigh=200M
+MemoryMax=400M
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=glean
+
+[Install]
+WantedBy=multi-user.target
